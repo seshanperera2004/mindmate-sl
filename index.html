@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMate SL — Empowering Sri Lankan Youth</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- face-api.js (deferred so it doesn't block render) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ══════════════════════════════════════════
+       HEADER
+       ══════════════════════════════════════════ -->
+  <header>
+    <div class="logo-block">
+      <div class="logo-icon">🧠</div>
+      <div class="logo-text">
+        <span class="logo-name">MindMate <span>SL</span></span>
+        <span class="logo-team">Team Algora · TechXhibit 2025</span>
+      </div>
+    </div>
+
+    <a class="crisis-btn" href="tel:1926">
+      <div class="crisis-dot"></div>
+      📞 1926 Crisis Line
+    </a>
+  </header>
+
+
+  <!-- ══════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-badge">🇱🇰 Made for Sri Lankan Students</div>
+
+    <h1>Your Mental Health<br>Deserves <em>Better</em> Support</h1>
+
+    <p>
+      AI-powered emotional triage in Sinhala, Tamil, and English.
+      No stigma. No forms. Just a conversation that cares.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1 in 5</div>
+        <div class="stat-label">University students face silent burnout</div>
+      </div>
+      <div class="stat stat-divider">
+        <div class="stat-num">68%</div>
+        <div class="stat-label">Never seek help due to stigma</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Judgment. We're just a bridge.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       MOOD CHECK-IN BAR
+       ══════════════════════════════════════════ -->
+  <div class="mood-bar">
+    <div class="mood-track">
+      <span class="mood-label">How are you feeling?</span>
+      <div class="mood-pills">
+        <button class="mood-pill calm active"    onclick="setMood(this,'calm')">😌 Calm</button>
+        <button class="mood-pill stressed"       onclick="setMood(this,'stressed')">😰 Stressed</button>
+        <button class="mood-pill anxious"        onclick="setMood(this,'anxious')">😟 Anxious</button>
+        <button class="mood-pill burnout"        onclick="setMood(this,'burnout')">😮‍💨 Burnt Out</button>
+        <button class="mood-pill tired"          onclick="setMood(this,'tired')">😴 Tired</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       FEATURE CARDS
+       ══════════════════════════════════════════ -->
+  <div class="main-grid">
+
+    <!-- AI Chat Card -->
+    <div class="card" onclick="openChat()">
+      <div class="card-tag">AI Powered</div>
+      <div class="card-icon chat">💬</div>
+      <h3>AI Mood Chat</h3>
+      <p>
+        Talk to MindMate in Sinhala, Tamil, or English.
+        Our AI understands "Singlish" &amp; "Tanglish" — just be yourself.
+      </p>
+      <button class="card-btn primary">Start Chatting →</button>
+    </div>
+
+    <!-- Face Scan Card -->
+    <div class="card" onclick="openScan()">
+      <div class="card-tag">Camera Required</div>
+      <div class="card-icon scan">👁️</div>
+      <h3>5-Second Mood Scan</h3>
+      <p>
+        A quick face-based emotion check-in.
+        No data is stored — everything runs privately in your browser.
+      </p>
+      <button class="card-btn secondary">Start Scan →</button>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       CHAT MODAL
+       ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal">
+
+      <div class="modal-header">
+        <div class="modal-title">
+          💬 MindMate AI
+          <span class="lang-pill">🇱🇰 SL Mode</span>
+        </div>
+        <button class="modal-close" onclick="closeChat()">✕</button>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-body" id="chatBody">
+        <div class="msg ai">
+          <div class="msg-avatar">🧠</div>
+          <div class="msg-bubble">
+            Ayubowan! 🙏 I'm MindMate SL. You can talk to me in
+            <strong>Sinhala, Tamil, or English</strong> — whatever feels comfortable.
+            I'm here to listen without judgment.
+            <br><br>
+            How are you feeling today? Don't worry, this is a safe space. ☁️
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Footer -->
+      <div class="chat-footer">
+        <div class="quick-prompts">
+          <button class="quick-prompt" onclick="sendQuick('I\'m feeling overwhelmed with exams 😔')">Exam stress</button>
+          <button class="quick-prompt" onclick="sendQuick('Mata sleep ganna bæ, mama thatte yanawa')">Can't sleep (SL)</button>
+          <button class="quick-prompt" onclick="sendQuick('Enakku romba tired ah irruku, yenna panrathunnu theriyala')">Feeling lost (TN)</button>
+          <button class="quick-prompt" onclick="sendQuick('I feel like I\'m burning out')">Burnout</button>
+        </div>
+
+        <div class="chat-input-row">
+          <textarea
+            class="chat-input"
+            id="chatInput"
+            placeholder="Type in Sinhala, Tamil, or English… (Enter to send)"
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCAN MODAL
+       ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="scanModal">
+    <div class="modal">
+
+      <div class="modal-header">
+        <div class="modal-title">👁️ 5-Second Mood Scan</div>
+        <button class="modal-close" onclick="closeScan()">✕</button>
+      </div>
+
+      <div class="scan-body">
+
+        <!-- Status -->
+        <div class="scan-status" id="scanStatus">
+          <span class="status-indicator">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Loading emotion models… please wait</span>
+          </span>
+        </div>
+
+        <!-- Camera View -->
+        <div class="video-wrapper">
+          <video id="faceVideo" autoplay muted playsinline></video>
+          <canvas id="faceCanvas"></canvas>
+          <div class="scan-overlay">
+            <div class="scan-line" id="scanLine"></div>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div class="scan-result" id="scanResult">
+          <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--teal-deep);margin-bottom:8px;">
+            <span id="primaryEmotion">—</span>
+          </div>
+          <div id="emotionMeter" class="emotion-meter"></div>
+          <div id="scanAdvice"   style="font-size:13px;color:var(--text-mid);margin-top:10px;"></div>
+          <div id="breatheSection"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="scan-btns">
+          <button class="btn btn-primary" id="startScanBtn" onclick="startScan()">📸 Start Scan</button>
+          <button class="btn btn-outline"                   onclick="openChat()">💬 Talk to AI Instead</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       CONNECTION STATUS (bottom-right pill)
+       ══════════════════════════════════════════ -->
+  <div class="conn-status" id="connStatus">
+    <div class="conn-dot checking" id="connDot"></div>
+    <span id="connText">Connecting to AI…</span>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════ -->
+  <footer>
+    <strong>MindMate SL</strong> by Team Algora · TechXhibit 2025 · Built with ❤️ for Sri Lankan students
+    <span class="footer-crisis">
+      In a crisis? Call <strong>1926</strong> (NIMH Sri Lanka · 24/7 · Free)
+    </span>
+  </footer>
+
+</div><!-- /container -->
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — load order matters!
+     app.js first (shared state + modals),
+     then feature scripts
+     ══════════════════════════════════════════ -->
+<script src="js/app.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/scan.js"></script>
+
+</body>
+</html>
